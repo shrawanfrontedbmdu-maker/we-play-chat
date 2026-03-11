@@ -13,10 +13,6 @@ import Head from "next/head";
 import { SkeletonTheme } from "react-loading-skeleton";
 import 'react-loading-skeleton/dist/skeleton.css';
 
-
-
-
-
 // Set up axios interceptor to dynamically add token on each request
 axios.interceptors.request.use(
   (config) => {
@@ -42,8 +38,6 @@ axios.interceptors.response.use(
     if (error.response?.status === 401) {
       const isLoginPage = typeof window !== "undefined" && window.location.pathname === "/";
       const isLoginRequest = error.config?.url?.includes("validateAdminLogin");
-      // Skip session wipe for manager sessions — admin-only endpoints always
-      // return 401 for managers, but their session is valid via isManager flag
       const isManagerSession = typeof window !== "undefined" && sessionStorage.getItem("isManager") === "true";
 
       if (!isLoginPage && !isLoginRequest && !isManagerSession) {
@@ -67,14 +61,13 @@ export default function App({ Component, pageProps }) {
   return getLayout(
     <Providers>
       <Head>
-        <title>{projectName}</title>
+        <title>WePlayChat</title>
       </Head>
       <AuthCheck>
         <ToastContainer />
         <SkeletonTheme baseColor="#e2e5e7" highlightColor="#fff">
           <Component {...pageProps} />
         </SkeletonTheme>
-        {/* <Loader /> */}
       </AuthCheck>
     </Providers>
   );

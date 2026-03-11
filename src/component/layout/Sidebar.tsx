@@ -19,6 +19,9 @@ import User from "@/assets/images/user";
 import { useSelector } from "react-redux";
 import { RootStore } from "@/store/store";
 
+// ── Logo image ──
+import LogoNew from "@/assets/images/unnamed__2_..-removebg-preview.png";
+
 const DashIcon = () => (
   <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
     <path d="M0 0h16v16H0zm1 1v6.5h6.5V1zm7.5 0v6.5H15V1zM15 8.5H8.5V15H15zM7.5 15V8.5H1V15z" />
@@ -35,6 +38,11 @@ const PersonIcon = () => (
     <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
   </svg>
 );
+const StoreIcon = () => (
+  <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+    <path d="M2.97 1.35A1 1 0 0 1 3.73 1h8.54a1 1 0 0 1 .76.35l2.609 3.044A1.5 1.5 0 0 1 16 5.37v.255a2.375 2.375 0 0 1-4.25 1.458A2.371 2.371 0 0 1 9.875 8 2.37 2.37 0 0 1 8 7.083 2.37 2.37 0 0 1 6.125 8a2.37 2.37 0 0 1-1.875-.917A2.375 2.375 0 0 1 0 5.625V5.37a1.5 1.5 0 0 1 .361-.976zm1.78 4.275a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 1 0 2.75 0V5.37a.5.5 0 0 0-.12-.325L12.27 2H3.73L1.12 5.045A.5.5 0 0 0 1 5.37v.255a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0M1.5 8.5A.5.5 0 0 1 2 9v6h12V9a.5.5 0 0 1 1 0v6h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1V9a.5.5 0 0 1 .5-.5" />
+  </svg>
+);
 
 const Sidebar = () => {
   const router = useRouter();
@@ -46,7 +54,7 @@ const Sidebar = () => {
     roleFromStore ??
     (typeof window !== "undefined" ? sessionStorage.getItem("currentRole") : null);
 
-  const handleLogout  = () => setShowDialog(true);
+  const handleLogout = () => setShowDialog(true);
   const handleOnClick = () => window && localStorage.removeItem("dialog");
 
   const confirmLogout = async () => {
@@ -68,36 +76,36 @@ const Sidebar = () => {
 
   const genralMenu = [
     { name: "Dashboard", path: "/dashboard", navSVG: <DashIcon /> },
-    { name: "User",     path: "/User/User",     path4: "/User/UserInfoPage", path2: "/User/CoinPlanHistoryPage", path3: "/PurchaseCoinPlanHistory", navSVG: <User />, onClick: handleOnClick },
-    { name: "Manager",  path: "/User/Manager",  path4: "/User/UserInfoPage", path2: "/User/CoinPlanHistoryPage", path3: "/PurchaseCoinPlanHistory", navSVG: <User />, onClick: handleOnClick },
-    { name: "Admin",    path: "/User/Admin",    path4: "/User/UserInfoPage", path2: "/User/CoinPlanHistoryPage", path3: "/PurchaseCoinPlanHistory", navSVG: <User />, onClick: handleOnClick },
+    { name: "User", path: "/User/User", path4: "/User/UserInfoPage", path2: "/User/CoinPlanHistoryPage", path3: "/PurchaseCoinPlanHistory", navSVG: <User />, onClick: handleOnClick },
+    { name: "Manager", path: "/User/Manager", path4: "/User/UserInfoPage", path2: "/User/CoinPlanHistoryPage", path3: "/PurchaseCoinPlanHistory", navSVG: <User />, onClick: handleOnClick },
+    { name: "Admin", path: "/User/Admin", path4: "/User/UserInfoPage", path2: "/User/CoinPlanHistoryPage", path3: "/PurchaseCoinPlanHistory", navSVG: <User />, onClick: handleOnClick },
     { name: "Reseller", path: "/User/Reseller", path4: "/User/UserInfoPage", path2: "/User/CoinPlanHistoryPage", path3: "/PurchaseCoinPlanHistory", navSVG: <User />, onClick: handleOnClick },
   ];
 
   const managerMenu = [
-    { name: "Dashboard", path: "/dashboard",  navSVG: <DashIcon /> },
-    { name: "Admin",     path: "/User/Admin", path4: "/User/UserInfoPage", path2: "/User/CoinPlanHistoryPage", path3: "/PurchaseCoinPlanHistory", navSVG: <User />, onClick: handleOnClick },
+    { name: "Dashboard", path: "/dashboard", navSVG: <DashIcon /> },
+    { name: "Admin", path: "/User/Admin", path4: "/User/UserInfoPage", path2: "/User/CoinPlanHistoryPage", path3: "/PurchaseCoinPlanHistory", navSVG: <User />, onClick: handleOnClick },
   ];
 
   const hostAndAgency = [
-    { name: "Agency",       path: "/Agency",     path2: "/Host/AgencyWiseHost", navSVG: <Agency />,      onClick: handleOnClick },
-    { name: "Host",         path: "/Host",        path2: "/Host/HostInfoPage",  path3: "/Host/HostHistoryPage", navSVG: <Host />, onClick: handleOnClick },
-    { name: "Host Request", path: "/HostRequest", path2: "/HostProfile",        navSVG: <HostRequest /> },
-    { name: "Host Tags",    path: "/Impression",  navSVG: <Impression />,       onClick: handleOnClick },
+    { name: "Agency", path: "/Agency", path2: "/Host/AgencyWiseHost", navSVG: <Agency />, onClick: handleOnClick },
+    { name: "Host", path: "/Host", path2: "/Host/HostInfoPage", path3: "/Host/HostHistoryPage", navSVG: <Host />, onClick: handleOnClick },
+    { name: "Host Request", path: "/HostRequest", path2: "/HostProfile", navSVG: <HostRequest /> },
+    { name: "Host Tags", path: "/Impression", navSVG: <Impression />, onClick: handleOnClick },
   ];
 
   const giftAndRewards = [
-    { name: "Gift Category", path: "/GiftCategory",      navSVG: <GiftCategory />,       onClick: handleOnClick },
-    { name: "Gift",          path: "/GiftPage",           navSVG: <Gift />,               onClick: handleOnClick },
+    { name: "Gift Category", path: "/GiftCategory", navSVG: <GiftCategory />, onClick: handleOnClick },
+    { name: "Gift", path: "/GiftPage", navSVG: <Gift />, onClick: handleOnClick },
     { name: "Daily CheckIn", path: "/DailyCheckInReward", navSVG: <DailyCheckInReward />, onClick: handleOnClick },
-    { name: "Banner", path: "/Banner", onClick: handleOnClick, navSVG: <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/><path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1z"/></svg> },
-    { name: "Frame", path: "/Frame", onClick: handleOnClick, navSVG: <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm1 0v14h14V1zm1 1h12v12H2zm1 1v10h10V3z"/></svg> },
-    { name: "Entry", path: "/Entry", onClick: handleOnClick, navSVG: <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5v-5h4v5H15a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H11v-5H5v5z"/></svg> },
-    { name: "Tag",   path: "/Tag",   onClick: handleOnClick, navSVG: <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></svg> },
+  ];
+
+  const storeMenu = [
+    { name: "Store", path: "/Store", onClick: handleOnClick, navSVG: <StoreIcon /> },
   ];
 
   const packages = [
-    { name: "Plan",              path: "/Plan",             navSVG: <Plan />,             onClick: handleOnClick },
+    { name: "Plan", path: "/Plan", navSVG: <Plan />, onClick: handleOnClick },
     { name: "Vip Plan Benefits", path: "/VipPlanPrevilage", navSVG: <Vipplan_benefits />, onClick: handleOnClick },
   ];
 
@@ -106,7 +114,7 @@ const Sidebar = () => {
   ];
 
   const setting = [
-    { name: "Setting", path: "/Setting",      navSVG: <GearIcon />,   onClick: handleOnClick },
+    { name: "Setting", path: "/Setting", navSVG: <GearIcon />, onClick: handleOnClick },
     { name: "Profile", path: "/adminProfile", navSVG: <PersonIcon />, onClick: handleOnClick },
   ];
 
@@ -114,7 +122,7 @@ const Sidebar = () => {
     items.map((res: any, i: number) => (
       <React.Fragment key={i}>
         <Navigator
-          name={res?.name}   path={res?.path}
+          name={res?.name} path={res?.path}
           path2={res?.path2} path3={res?.path3} path4={res?.path4}
           navIcon={res?.navIcon} navSVG={res?.navSVG}
           onClick={res?.onClick}
@@ -134,22 +142,15 @@ const Sidebar = () => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Outfit:wght@400;500;600;700&display=swap');
 
-        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-           WHITE THEME — colour token system
-           All raw values defined once as CSS vars.
-        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
         .wpc-sidebar {
-          /* palette */
           --sb-bg:          #ffffff;
           --sb-page:        #f4f5fb;
           --sb-border:      #e8eaf2;
           --sb-accent:      #6366f1;
           --sb-purple:      #a855f7;
           --sb-accent-soft: rgba(99,102,241,0.08);
-          --sb-accent-mid:  rgba(99,102,241,0.13);
-          --sb-accent-glow: rgba(99,102,241,0.20);
           --sb-text:        #64748b;
           --sb-text-bright: #1e2235;
           --sb-text-dim:    #a0a8c0;
@@ -157,7 +158,6 @@ const Sidebar = () => {
           --sb-dsof:        rgba(244,63,94,0.07);
           --sb-dbdr:        rgba(244,63,94,0.18);
 
-          /* layout */
           width: 280px;
           min-width: 280px;
           height: 100vh;
@@ -170,71 +170,163 @@ const Sidebar = () => {
           position: relative;
         }
 
-        /* ── Brand header ──────────────────────── */
+        /* ══════════════════════════════
+           HEADER
+        ══════════════════════════════ */
         .wpc-sidebar .sb-header {
-          padding: 18px 20px 15px;
+          padding: 0 16px;
           border-bottom: 1px solid var(--sb-border);
           display: flex;
           align-items: center;
           justify-content: space-between;
           flex-shrink: 0;
+          height: 80px;
           background: linear-gradient(135deg,
             rgba(99,102,241,0.05) 0%,
-            rgba(168,85,247,0.02) 100%);
+            rgba(168,85,247,0.03) 100%);
+          position: relative;
+          overflow: hidden;
         }
 
+        /* subtle decorative blobs behind header */
+        .wpc-sidebar .sb-header::before {
+          content: '';
+          position: absolute;
+          top: -20px; right: -20px;
+          width: 80px; height: 80px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(168,85,247,0.12) 0%, transparent 70%);
+          pointer-events: none;
+        }
+
+        .wpc-sidebar .sb-header::after {
+          content: '';
+          position: absolute;
+          bottom: -10px; left: 40px;
+          width: 60px; height: 60px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(99,102,241,0.10) 0%, transparent 70%);
+          pointer-events: none;
+        }
+
+        /* ── Brand wrapper ── */
         .wpc-sidebar .sb-brand {
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: 11px;
+          flex: 1;
+          min-width: 0;
+          position: relative;
+          z-index: 1;
         }
 
-        .wpc-sidebar .sb-logo {
-          width: 44px; height: 44px;
-          border-radius: 12px;
-          background: linear-gradient(135deg, var(--sb-accent), var(--sb-purple));
-          display: flex; align-items: center; justify-content: center;
-          box-shadow: 0 4px 16px var(--sb-accent-glow);
+        /* ── Logo image wrapper ── */
+        .wpc-sidebar .sb-logo-wrap {
           flex-shrink: 0;
+          width: 52px;
+          height: 52px;
+          border-radius: 14px;
+          background: linear-gradient(135deg, rgba(99,102,241,0.10) 0%, rgba(168,85,247,0.10) 100%);
+          border: 1.5px solid rgba(99,102,241,0.15);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 4px 14px rgba(99,102,241,0.15), inset 0 1px 0 rgba(255,255,255,0.8);
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .wpc-sidebar .sb-logo-text {
+        .wpc-sidebar .sb-logo-wrap:hover {
+          transform: scale(1.06) rotate(-2deg);
+          box-shadow: 0 6px 20px rgba(99,102,241,0.25), inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+
+        .wpc-sidebar .sb-logo-wrap img {
+          height: 40px;
+          width: 40px;
+          object-fit: contain;
+          object-position: center;
+          display: block;
+        }
+
+        /* ── Text block ── */
+        .wpc-sidebar .sb-brand-text {
           display: flex;
           flex-direction: column;
-          line-height: 1;
+          min-width: 0;
+          gap: 3px;
         }
 
-        .wpc-sidebar .sb-name {
-          font-family: 'Rajdhani', sans-serif;
-          font-weight: 700;
+        /* ── Main name: "WePlay" bold + "Chat" accent color ── */
+        .wpc-sidebar .sb-brand-name {
+          font-family: 'Nunito', sans-serif;
           font-size: 21px;
-          letter-spacing: .3px;
-          background: linear-gradient(90deg, var(--sb-accent), var(--sb-purple));
+          font-weight: 900;
+          line-height: 1;
+          letter-spacing: -0.3px;
+          white-space: nowrap;
+          display: flex;
+          align-items: baseline;
+          gap: 3px;
+        }
+
+        .wpc-sidebar .sb-brand-name .part1 {
+          color: #1e2235;
+        }
+
+        .wpc-sidebar .sb-brand-name .part2 {
+          background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
         }
 
-        .wpc-sidebar .sb-tagline {
-          font-size: 9.5px;
-          font-weight: 600;
-          color: var(--sb-text-dim);
-          letter-spacing: 1.2px;
-          text-transform: uppercase;
-          margin-top: 4px;
+        /* ── Subtitle pill ── */
+        .wpc-sidebar .sb-brand-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          width: fit-content;
+          background: linear-gradient(135deg, rgba(99,102,241,0.10) 0%, rgba(168,85,247,0.08) 100%);
+          border: 1px solid rgba(99,102,241,0.18);
+          border-radius: 20px;
+          padding: 2px 9px 2px 6px;
         }
 
-        .wpc-sidebar .sb-close {
-          width: 32px; height: 32px;
-          border-radius: 9px;
-          background: var(--sb-page);
-          border: 1px solid var(--sb-border);
-          color: var(--sb-text-dim);
-          display: flex; align-items: center; justify-content: center;
-          cursor: pointer;
-          font-size: 14px;
-          transition: background .18s, color .18s, border-color .18s;
+        .wpc-sidebar .sb-brand-pill-dot {
+          width: 5px;
+          height: 5px;
+          border-radius: 50%;
+          background: linear-gradient(135deg, #6366f1, #a855f7);
           flex-shrink: 0;
+          animation: pillPulse 2.2s ease-in-out infinite;
+        }
+
+        @keyframes pillPulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50%       { opacity: 0.5; transform: scale(1.5); }
+        }
+
+        .wpc-sidebar .sb-brand-pill-text {
+          font-family: 'Outfit', sans-serif;
+          font-size: 9.5px;
+          font-weight: 700;
+          letter-spacing: 1.4px;
+          text-transform: uppercase;
+          background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          white-space: nowrap;
+        }
+
+        /* ── Close / toggle button ── */
+        .wpc-sidebar .sb-close {
+          width: 32px; height: 32px; border-radius: 9px;
+          background: var(--sb-page); border: 1px solid var(--sb-border);
+          color: var(--sb-text-dim); display: flex; align-items: center; justify-content: center;
+          cursor: pointer; font-size: 14px; flex-shrink: 0; margin-left: 6px;
+          transition: background .18s, color .18s, border-color .18s;
+          position: relative; z-index: 1;
         }
         .wpc-sidebar .sb-close:hover {
           background: var(--sb-accent-soft);
@@ -242,150 +334,92 @@ const Sidebar = () => {
           color: var(--sb-accent);
         }
 
-        /* ── Scroll area ───────────────────────── */
+        /* ══════════════════════════════
+           SCROLLABLE NAV
+        ══════════════════════════════ */
         .wpc-sidebar .sb-scroll {
-          flex: 1;
-          overflow-y: auto;
-          overflow-x: hidden;
-          padding: 10px 12px 0;
+          flex: 1; overflow-y: auto; overflow-x: hidden; padding: 10px 12px 0;
         }
         .wpc-sidebar .sb-scroll::-webkit-scrollbar { width: 3px; }
         .wpc-sidebar .sb-scroll::-webkit-scrollbar-track { background: transparent; }
         .wpc-sidebar .sb-scroll::-webkit-scrollbar-thumb {
-          background: rgba(99,102,241,0.18);
-          border-radius: 10px;
+          background: rgba(99,102,241,0.18); border-radius: 10px;
         }
 
-        /* ── Section labels ────────────────────── */
+        /* ── Section labels ── */
         .wpc-sidebar .sb-label {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          padding: 18px 8px 6px;
-          list-style: none;
-          font-size: 10.5px;
-          font-weight: 700;
-          letter-spacing: 1.3px;
-          text-transform: uppercase;
-          color: var(--sb-text-dim);
+          display: flex; align-items: center; gap: 8px;
+          padding: 18px 8px 6px; list-style: none;
+          font-size: 10.5px; font-weight: 700; letter-spacing: 1.3px;
+          text-transform: uppercase; color: var(--sb-text-dim);
         }
         .wpc-sidebar .sb-label::after {
-          content: '';
-          flex: 1;
-          height: 1px;
-          background: var(--sb-border);
+          content: ''; flex: 1; height: 1px; background: var(--sb-border);
         }
 
-        /* ── Nav links ─────────────────────────── */
-        .wpc-sidebar .mainMenu {
-          list-style: none;
-          padding: 0;
-          margin: 0;
-        }
+        /* ── Menu items ── */
+        .wpc-sidebar .mainMenu { list-style: none; padding: 0; margin: 0; }
 
         .wpc-sidebar .mainMenu > li > a {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 10px 13px;
-          border-radius: 10px;
-          border: 1px solid transparent;
-          color: var(--sb-text);
-          text-decoration: none;
-          font-family: 'Outfit', sans-serif;
-          font-size: 15.5px;
-          font-weight: 600;
-          margin-bottom: 2px;
+          display: flex; align-items: center; gap: 12px;
+          padding: 10px 13px; border-radius: 10px;
+          border: 1px solid transparent; color: var(--sb-text);
+          text-decoration: none; font-family: 'Outfit', sans-serif;
+          font-size: 15.5px; font-weight: 600; margin-bottom: 2px;
           transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
-          position: relative;
-          cursor: pointer;
+          position: relative; cursor: pointer;
         }
 
-        /* icons inside links */
         .wpc-sidebar .mainMenu > li > a svg,
         .wpc-sidebar .mainMenu > li > a > div svg {
-          width: 18px; height: 18px;
-          flex-shrink: 0;
-          opacity: .45;
-          transition: opacity .15s;
+          width: 18px; height: 18px; flex-shrink: 0;
+          opacity: .45; transition: opacity .15s;
         }
 
-        /* hover state */
         .wpc-sidebar .mainMenu > li > a:hover {
-          background: var(--sb-accent-soft);
-          color: var(--sb-accent);
+          background: var(--sb-accent-soft); color: var(--sb-accent);
         }
         .wpc-sidebar .mainMenu > li > a:hover svg,
-        .wpc-sidebar .mainMenu > li > a:hover > div svg {
-          opacity: .9;
-        }
+        .wpc-sidebar .mainMenu > li > a:hover > div svg { opacity: .9; }
 
-        /* active state */
         .wpc-sidebar .mainMenu > li > a.activeMenu {
-          background: linear-gradient(135deg,
-            rgba(99,102,241,0.12) 0%,
-            rgba(168,85,247,0.06) 100%);
-          color: var(--sb-accent);
-          border-color: rgba(99,102,241,0.20);
-          box-shadow: 0 2px 12px rgba(99,102,241,0.09);
-          font-weight: 700;
+          background: linear-gradient(135deg, rgba(99,102,241,0.12) 0%, rgba(168,85,247,0.06) 100%);
+          color: var(--sb-accent); border-color: rgba(99,102,241,0.20);
+          box-shadow: 0 2px 12px rgba(99,102,241,0.09); font-weight: 700;
         }
         .wpc-sidebar .mainMenu > li > a.activeMenu svg,
-        .wpc-sidebar .mainMenu > li > a.activeMenu > div svg {
-          opacity: 1;
-        }
+        .wpc-sidebar .mainMenu > li > a.activeMenu > div svg { opacity: 1; }
 
-        /* active left pill */
         .wpc-sidebar .mainMenu > li > a.activeMenu::before {
-          content: '';
-          position: absolute;
-          left: 0; top: 50%;
-          transform: translateY(-50%);
-          width: 3px; height: 55%;
+          content: ''; position: absolute; left: 0; top: 50%;
+          transform: translateY(-50%); width: 3px; height: 55%;
           background: linear-gradient(180deg, var(--sb-accent), var(--sb-purple));
           border-radius: 0 3px 3px 0;
         }
 
-        /* ── Logout footer ─────────────────────── */
+        /* ══════════════════════════════
+           FOOTER / LOGOUT
+        ══════════════════════════════ */
         .wpc-sidebar .sb-footer {
-          flex-shrink: 0;
-          padding: 12px;
-          border-top: 1px solid var(--sb-border);
-          background: linear-gradient(0deg,
-            rgba(244,63,94,0.025) 0%,
-            transparent 100%);
+          flex-shrink: 0; padding: 12px; border-top: 1px solid var(--sb-border);
+          background: linear-gradient(0deg, rgba(244,63,94,0.025) 0%, transparent 100%);
         }
 
         .wpc-sidebar .sb-logout {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          width: 100%;
-          padding: 11px 16px;
-          border-radius: 10px;
-          background: var(--sb-dsof);
-          border: 1px solid var(--sb-dbdr);
-          color: var(--sb-danger);
-          font-family: 'Outfit', sans-serif;
-          font-size: 15.5px;
-          font-weight: 600;
-          cursor: pointer;
-          text-align: left;
+          display: flex; align-items: center; gap: 12px; width: 100%;
+          padding: 11px 16px; border-radius: 10px;
+          background: var(--sb-dsof); border: 1px solid var(--sb-dbdr);
+          color: var(--sb-danger); font-family: 'Outfit', sans-serif;
+          font-size: 15.5px; font-weight: 600; cursor: pointer; text-align: left;
           transition: background .18s, border-color .18s, box-shadow .18s;
         }
         .wpc-sidebar .sb-logout:hover {
-          background: rgba(244,63,94,0.12);
-          border-color: rgba(244,63,94,0.32);
+          background: rgba(244,63,94,0.12); border-color: rgba(244,63,94,0.32);
           box-shadow: 0 2px 14px rgba(244,63,94,0.11);
         }
-        .wpc-sidebar .sb-logout svg {
-          opacity: .65;
-          flex-shrink: 0;
-          transition: opacity .18s;
-        }
+        .wpc-sidebar .sb-logout svg { opacity: .65; flex-shrink: 0; transition: opacity .18s; }
         .wpc-sidebar .sb-logout:hover svg { opacity: 1; }
 
-        /* hide jQuery overlay */
         .wpc-sidebar .blackBox { display: none !important; }
       `}</style>
 
@@ -401,28 +435,40 @@ const Sidebar = () => {
 
         <div className="sideBar wpc-sidebar">
 
-          {/* ── Brand Header ── */}
+          {/* ══ Brand Header ══ */}
           <div className="sb-header sideBarLogo">
             <div className="sb-brand">
-              <div className="sb-logo">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-                  stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                  <polygon points="10,9 10,15 15,12" fill="white" stroke="none" />
-                </svg>
+
+              {/* Logo inside rounded card */}
+              <div className="sb-logo-wrap">
+                <img src={LogoNew.src} alt="WePlayChat" />
               </div>
-              <div className="sb-logo-text">
-                <span className="sb-name">WePlayChat</span>
-                <span className="sb-tagline">Admin Panel</span>
+
+              {/* Text block */}
+              <div className="sb-brand-text">
+
+                {/* WePlay  Chat — two-tone bold name */}
+                <div className="sb-brand-name">
+                  <span className="part1">WePlay</span>
+                  <span className="part2">Chat</span>
+                </div>
+
+                {/* Animated pill subtitle */}
+                <div className="sb-brand-pill">
+                  <span className="sb-brand-pill-dot" />
+                  <span className="sb-brand-pill-text">Admin Panel</span>
+                </div>
+
               </div>
             </div>
-            <div className="sb-close navToggle">
+
+            {/* <div className="sb-close navToggle">
               <i className="ri-close-line" />
-            </div>
+            </div> */}
             <div className="blackBox navToggle" />
           </div>
 
-          {/* ── Scrollable Nav ── */}
+          {/* ══ Scrollable Nav ══ */}
           <div className="sb-scroll">
             <nav>
               <ul className="mainMenu webMenu">
@@ -437,6 +483,9 @@ const Sidebar = () => {
                   <>
                     <li className="sb-label">Gifts &amp; Rewards</li>
                     {renderMenuItems(giftAndRewards)}
+
+                    <li className="sb-label">Store</li>
+                    {renderMenuItems(storeMenu)}
 
                     <li className="sb-label">Packages</li>
                     {renderMenuItems(packages)}
@@ -454,7 +503,7 @@ const Sidebar = () => {
             </nav>
           </div>
 
-          {/* ── Logout Footer ── */}
+          {/* ══ Logout Footer ══ */}
           <div className="sb-footer">
             <button className="sb-logout" onClick={handleLogout}>
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"

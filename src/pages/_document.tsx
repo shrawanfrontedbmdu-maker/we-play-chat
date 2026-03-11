@@ -8,15 +8,8 @@ export default function Document() {
     <Html lang="en">
       <Head>
         {/* Title moved to _app.jsx to fix Next.js warning */}
-        <link rel="icon" href="/nexachatlogo.jpg" />
-        <link rel="apple-touch-icon" href="/nexachatlogo.jpg" />
-
-        {/* <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
-          rel="stylesheet"
-        /> */}
+        <link rel="icon" href="/unnamed__2_..-removebg-preview.png" />
+        <link rel="apple-touch-icon" href="/unnamed__2_..-removebg-preview.png" />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -45,7 +38,7 @@ export default function Document() {
         <link
           href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css"
           rel="stylesheet"
-        ></link>
+        />
         <link
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -63,10 +56,6 @@ export default function Document() {
           crossOrigin="anonymous"
         />
         <Script src="https://code.jquery.com/jquery-3.6.4.min.js" />
-        <Script
-          src="https://kit.fontawesome.com/e9f488f24b.js"
-          crossOrigin="anonymous"
-        />
         <Script
           src="https://kit.fontawesome.com/e9f488f24b.js"
           crossOrigin="anonymous"
