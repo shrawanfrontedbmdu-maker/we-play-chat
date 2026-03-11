@@ -114,7 +114,7 @@ const Sidebar = () => {
   ];
 
   const setting = [
-    { name: "Setting", path: "/Setting", navSVG: <GearIcon />, onClick: handleOnClick },
+    // { name: "Setting", path: "/Setting", navSVG: <GearIcon />, onClick: handleOnClick },
     { name: "Profile", path: "/adminProfile", navSVG: <PersonIcon />, onClick: handleOnClick },
   ];
 
